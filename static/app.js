@@ -427,7 +427,7 @@
         <button class="btn primary sm" id="addPart">+ Add part</button>
       </div>
       <div class="table-wrap">
-        <table class="data">
+        <table class="data hw">
           <thead><tr>
             <th style="width:18%">Part</th><th style="width:112px">Category</th><th style="width:120px">Part no.</th><th style="width:104px">Vendor</th><th style="width:96px">Link</th>
             <th style="width:80px" class="num">Unit $</th><th style="width:56px" class="num">Qty</th><th style="width:80px" class="num">Total</th>
@@ -435,17 +435,17 @@
           </tr></thead>
           <tbody>
             ${shown.map(({ it, i }) => `<tr data-row="${i}">
-              <td><input class="cell" data-k="name" value="${esc(it.name)}" aria-label="Part name"></td>
-              <td><input class="cell" data-k="category" value="${esc(it.category)}" list="catList" aria-label="Category"></td>
-              <td><input class="cell mono" data-k="part_no" value="${esc(it.part_no)}" aria-label="Part number"></td>
-              <td><input class="cell" data-k="vendor" value="${esc(it.vendor)}" aria-label="Vendor"></td>
-              <td><div class="url-cell"><input class="cell" data-k="url" value="${esc(it.url)}" placeholder="URL" aria-label="Product link">${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" title="Open product page">&#8599;</a>` : ""}</div></td>
-              <td><input class="cell num" data-k="unit_cost" value="${it.unit_cost ?? ""}" inputmode="decimal" placeholder="--" aria-label="Unit cost"></td>
-              <td><input class="cell num" data-k="qty" value="${it.qty ?? 1}" inputmode="numeric" aria-label="Quantity"></td>
-              <td class="num">${line(it) === null ? `<span class="faint">--</span>` : money(line(it))}</td>
-              <td><select class="cell st-${slug(it.status).replace(/_/g, "-")}" data-k="status" aria-label="Status">${PART_STATUSES.map((s) => `<option ${s === it.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
-              <td><input class="cell" data-k="notes" value="${esc(it.notes)}" aria-label="Notes"></td>
-              <td><button class="btn ghost icon sm" data-delpart="${i}" aria-label="Remove part">&#10005;</button></td>
+              <td class="hw-name" data-label="Part"><input class="cell" data-k="name" value="${esc(it.name)}" aria-label="Part name"></td>
+              <td class="hw-cat" data-label="Category"><input class="cell" data-k="category" value="${esc(it.category)}" list="catList" aria-label="Category"></td>
+              <td class="hw-pn" data-label="Part no."><input class="cell mono" data-k="part_no" value="${esc(it.part_no)}" aria-label="Part number"></td>
+              <td class="hw-vendor" data-label="Vendor"><input class="cell" data-k="vendor" value="${esc(it.vendor)}" aria-label="Vendor"></td>
+              <td class="hw-link" data-label="Link"><div class="url-cell"><input class="cell" data-k="url" value="${esc(it.url)}" placeholder="URL" aria-label="Product link">${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" title="Open product page">&#8599;</a>` : ""}</div></td>
+              <td class="hw-unit" data-label="Unit $"><input class="cell num" data-k="unit_cost" value="${it.unit_cost ?? ""}" inputmode="decimal" placeholder="--" aria-label="Unit cost"></td>
+              <td class="hw-qty" data-label="Qty"><input class="cell num" data-k="qty" value="${it.qty ?? 1}" inputmode="numeric" aria-label="Quantity"></td>
+              <td class="num hw-total" data-label="Total">${line(it) === null ? `<span class="faint">--</span>` : money(line(it))}</td>
+              <td class="hw-status" data-label="Status"><select class="cell st-${slug(it.status).replace(/_/g, "-")}" data-k="status" aria-label="Status">${PART_STATUSES.map((s) => `<option ${s === it.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+              <td class="hw-notes" data-label="Notes"><input class="cell" data-k="notes" value="${esc(it.notes)}" aria-label="Notes"></td>
+              <td class="hw-del"><button class="btn ghost icon sm" data-delpart="${i}" aria-label="Remove part">&#10005;</button></td>
             </tr>`).join("") || `<tr><td colspan="11" class="faint" style="padding:24px;text-align:center">No parts yet.</td></tr>`}
           </tbody>
           <tfoot><tr><td colspan="7">${state.hwFilter === "All" ? "Total" : esc(state.hwFilter) + " subtotal"}</td><td class="num">${money(shownTotal)}</td><td colspan="3"></td></tr></tfoot>
