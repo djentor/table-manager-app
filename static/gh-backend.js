@@ -6,8 +6,8 @@
   const API = "https://api.github.com";
   const LS = { token: "tm.github.token", repo: "tm.github.repo", branch: "tm.github.branch" };
   const DEFAULT_REPO = "djentor/pinball-table-manager";
-  const SECTIONS = new Set(["table", "hardware", "rules", "visuals"]);
-  const DEFAULTS = { table: {}, hardware: { items: [] }, rules: { modes: [] }, visuals: { links: [] } };
+  const SECTIONS = new Set(["table", "hardware", "rules", "visuals", "sim"]);
+  const DEFAULTS = { table: {}, hardware: { items: [] }, rules: { modes: [] }, visuals: { links: [] }, sim: { settings: {}, components: [], logic: {} } };
   const STORES = { notes: "planner/notes.yaml", tasks: "planner/tasks.yaml" };
   const RESOURCES = "resources/resources.yaml";
   const ASSET_TYPES = {
@@ -149,7 +149,8 @@
     if (!tasks) tasks = (await readYaml(STORES.tasks, { tasks: [] })).tasks || [];
     t.stats = { ...hardwareStats(hw), modes: (rules.modes || []).length, open_tasks: tasks.filter((x) => x.table === id && !x.done).length };
     if (!full) return t;
-    return { table: t, hardware: hw, rules, visuals: await readYaml(`${d}/visuals.yaml`, DEFAULTS.visuals), folder: d };
+    const [visuals, sim] = await Promise.all([readYaml(`${d}/visuals.yaml`, DEFAULTS.visuals), readYaml(`${d}/sim.yaml`, DEFAULTS.sim)]);
+    return { table: t, hardware: hw, rules, visuals, sim, folder: d };
   }
 
   async function listTables() {

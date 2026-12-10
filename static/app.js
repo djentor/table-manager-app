@@ -591,20 +591,9 @@
     }));
   }
 
-  // ----- sim (placeholder) -----
+  // ----- sim (see sim.js) -----
   function renderSim(el) {
-    const t = state.current.table;
-    el.innerHTML = `<div class="empty">
-      ${t.mockup ? `<img class="sim-preview" src="${fileUrl(t.mockup)}" alt="">` : ""}
-      <h2>Sim is coming in phase 4</h2>
-      <p>This tab will connect to MPF running in virtual mode over BCP, so you can test rules without the cabinet:</p>
-      <ul>
-        <li>Click switches on the playfield layout and watch lights respond</li>
-        <li>Start and stop modes, post any event, see active modes by priority</li>
-        <li>Live event log plus player and machine variables</li>
-        <li>Saved scenarios you can replay, and later export as MPF tests</li>
-      </ul>
-    </div>`;
+    window.TM_SIM.render(el, { state, esc, fileUrl, modal, field, toast, save });
   }
 
   // ---------- resources ----------
